@@ -41,16 +41,45 @@ function initNavigation() {
     const nav = document.querySelector('nav');
     if (!nav) return;
     
-    // Мобильное меню
-    const toggleBtn = nav.querySelector('.nav-toggle');
-    const menu = nav.querySelector('.nav-menu');
-    
+    // Мобильное меню — селекторы соответствуют BEM классам в HTML
+    const toggleBtn = nav.querySelector('.nav__toggle');
+    const menu = nav.querySelector('.nav__menu');
+
     if (toggleBtn && menu) {
-        toggleBtn.addEventListener('click', () => {
-            menu.classList.toggle('nav-menu--open');
-            toggleBtn.setAttribute('aria-expanded', 
-                menu.classList.contains('nav-menu--open')
-            );
+        // Click / tap toggles menu (for touch devices)
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const opened = menu.classList.toggle('nav__menu--open');
+            toggleBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+        });
+
+        // If device supports hover, open menu on hover and close on leave
+        if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+            nav.addEventListener('mouseenter', () => {
+                menu.classList.add('nav__menu--open');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+            });
+            nav.addEventListener('mouseleave', () => {
+                menu.classList.remove('nav__menu--open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        // Close menu on click outside
+        document.addEventListener('click', (evt) => {
+            if (!nav.contains(evt.target) && menu.classList.contains('nav__menu--open')) {
+                menu.classList.remove('nav__menu--open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', (evt) => {
+            if (evt.key === 'Escape' && menu.classList.contains('nav__menu--open')) {
+                menu.classList.remove('nav__menu--open');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+                toggleBtn.focus();
+            }
         });
     }
 }
@@ -59,24 +88,25 @@ function initNavigation() {
 // Анимации при скролле
 // ===================================
 function initAnimations() {
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
+    // Reveal elements with .animate-on-scroll when they enter viewport
+    const items = document.querySelectorAll('.animate-on-scroll');
+
+    const onEntry = (entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('animate-in');
                 observer.unobserve(entry.target);
             }
         });
-    }, observerOptions);
-    
-    document.querySelectorAll('.animate-on-scroll').forEach(el => {
-        observer.observe(el);
-    });
+    };
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(onEntry, { threshold: 0.15 });
+        items.forEach(item => observer.observe(item));
+    } else {
+        // Fallback: show all items
+        items.forEach(item => item.classList.add('animate-in'));
+    }
 }
 
 // ===================================

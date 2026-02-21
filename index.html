@@ -6,17 +6,17 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
     <!-- Основные meta-теги -->
-    <title>Домашняя страница</title>
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    <meta name="author" content="">
+    <title>Ирина Трубчик — Веб-разработчик</title>
+    <meta name="description" content="Портфолио веб-разработчика Ирины Трубчик. Создание современных сайтов, лендингов и интернет-магазинов.">
+    <meta name="keywords" content="веб-разработчик, создание сайтов, фронтенд, портфолио, Ирина Трубчик">
+    <meta name="author" content="Ирина Трубчик">
     
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="">
-    <meta property="og:description" content="">
-    <meta property="og:image" content="">
-    <meta property="og:url" content="">
+    <meta property="og:title" content="Ирина Трубчик — Веб-разработчик">
+    <meta property="og:description" content="Создаю современные и функциональные сайты">
+    <meta property="og:image" content="images/og-image.jpg">
+    <meta property="og:url" content="https://irina-trubchik.ru">
     <meta name="twitter:card" content="summary_large_image">
     
     <!-- Favicon -->
@@ -24,7 +24,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     
     <!-- Theme Color -->
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0066cc">
     <meta name="color-scheme" content="light dark">
     
     <!-- Styles -->
@@ -34,15 +34,201 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 </head>
 <body>
-    <header>
-        <nav></nav>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav" aria-label="Основная навигация">
+                <a href="/" class="nav__logo">Ирина Трубчик</a>
+                
+                <button class="nav__toggle" aria-label="Меню" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav__menu">
+                    <li><a href="#about" class="nav__link">Обо мне</a></li>
+                    <li><a href="#experience" class="nav__link">Опыт</a></li>
+                    <li><a href="#portfolio" class="nav__link">Портфолио</a></li>
+                    <li><a href="#gallery" class="nav__link">Галерея</a></li>
+                    <li><a href="#contact" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <section></section>
+        <!-- Главный экран -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <h1 id="hero-title" class="hero__title">
+                    Привет, я Ирина Трубчик
+                </h1>
+                <p class="hero__subtitle">
+                    Веб-разработчик, создающий современные и удобные сайты
+                </p>
+                <a href="#portfolio" class="btn btn--primary">Смотреть работы</a>
+            </div>
+        </section>
+
+        <!-- Обо мне -->
+        <section id="about" class="section about" aria-labelledby="about-title">
+            <div class="container">
+                <h2 id="about-title" class="section__title">Обо мне</h2>
+                <div class="about__content">
+                    <div class="about__photo">
+                        <img src="images/photo.jpg" alt="Ирина Трубчик" loading="lazy">
+                    </div>
+                    <div class="about__text">
+                        <p>Занимаюсь разработкой сайтов более 5 лет. Создаю адаптивные, быстрые и удобные веб-интерфейсы, которые помогают бизнесу расти.</p>
+                        <p>Специализируюсь на HTML, CSS, JavaScript и современных фреймворках.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Опыт работы -->
+        <section id="experience" class="section experience" aria-labelledby="experience-title">
+            <div class="container">
+                <h2 id="experience-title" class="section__title">Опыт работы</h2>
+                
+                <div class="timeline">
+                    <article class="timeline__item">
+                        <time class="timeline__date" datetime="2023">2023 — н.в.</time>
+                        <h3 class="timeline__title">Senior Frontend-разработчик</h3>
+                        <p class="timeline__company">IT-компания «ТехноСофт»</p>
+                        <p class="timeline__description">Разработка корпоративных порталов и веб-приложений</p>
+                    </article>
+                    
+                    <article class="timeline__item">
+                        <time class="timeline__date" datetime="2021">2021 — 2023</time>
+                        <h3 class="timeline__title">Веб-разработчик</h3>
+                        <p class="timeline__company">Студия «ВебМастер»</p>
+                        <p class="timeline__description">Создание лендингов и интернет-магазинов</p>
+                    </article>
+                    
+                    <article class="timeline__item">
+                        <time class="timeline__date" datetime="2019">2019 — 2021</time>
+                        <h3 class="timeline__title">Junior Frontend-разработчик</h3>
+                        <p class="timeline__company">Digital-агентство «Продвижение»</p>
+                        <p class="timeline__description">Вёрстка сайтов, поддержка существующих проектов</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Портфолио -->
+        <section id="portfolio" class="section portfolio" aria-labelledby="portfolio-title">
+            <div class="container">
+                <h2 id="portfolio-title" class="section__title">Портфолио</h2>
+                
+                <ul class="portfolio__grid">
+                    <li class="portfolio__item">
+                        <article class="project-card">
+                            <img src="images/project-1.jpg" alt="Проект 1" class="project-card__image" loading="lazy">
+                            <div class="project-card__content">
+                                <h3 class="project-card__title">Название проекта 1</h3>
+                                <p class="project-card__description">Краткое описание проекта</p>
+                                <a href="#" class="project-card__link">Посмотреть →</a>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="portfolio__item">
+                        <article class="project-card">
+                            <img src="images/project-2.jpg" alt="Проект 2" class="project-card__image" loading="lazy">
+                            <div class="project-card__content">
+                                <h3 class="project-card__title">Название проекта 2</h3>
+                                <p class="project-card__description">Краткое описание проекта</p>
+                                <a href="#" class="project-card__link">Посмотреть →</a>
+                            </div>
+                        </article>
+                    </li>
+                    <li class="portfolio__item">
+                        <article class="project-card">
+                            <img src="images/project-3.jpg" alt="Проект 3" class="project-card__image" loading="lazy">
+                            <div class="project-card__content">
+                                <h3 class="project-card__title">Название проекта 3</h3>
+                                <p class="project-card__description">Краткое описание проекта</p>
+                                <a href="#" class="project-card__link">Посмотреть →</a>
+                            </div>
+                        </article>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Галерея сайтов -->
+        <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+            <div class="container">
+                <h2 id="gallery-title" class="section__title">Галерея сайтов</h2>
+                
+                <div class="gallery__grid">
+                    <figure class="gallery__item">
+                        <img src="images/gallery-1.jpg" alt="Скриншот сайта 1" loading="lazy">
+                        <figcaption class="gallery__caption">Название сайта 1</figcaption>
+                    </figure>
+                    <figure class="gallery__item">
+                        <img src="images/gallery-2.jpg" alt="Скриншот сайта 2" loading="lazy">
+                        <figcaption class="gallery__caption">Название сайта 2</figcaption>
+                    </figure>
+                    <figure class="gallery__item">
+                        <img src="images/gallery-3.jpg" alt="Скриншот сайта 3" loading="lazy">
+                        <figcaption class="gallery__caption">Название сайта 3</figcaption>
+                    </figure>
+                    <figure class="gallery__item">
+                        <img src="images/gallery-4.jpg" alt="Скриншот сайта 4" loading="lazy">
+                        <figcaption class="gallery__caption">Название сайта 4</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты и соцсети -->
+        <section id="contact" class="section contact" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title" class="section__title">Контакты</h2>
+                
+                <div class="contact__content">
+                    <p class="contact__text">Открыта для новых проектов и интересных предложений</p>
+                    
+                    <ul class="social-links">
+                        <li>
+                            <a href="https://t.me/username" class="social-links__link" target="_blank" rel="noopener">
+                                Telegram
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/username" class="social-links__link" target="_blank" rel="noopener">
+                                GitHub
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://linkedin.com/in/username" class="social-links__link" target="_blank" rel="noopener">
+                                LinkedIn
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:irina@example.com" class="social-links__link">
+                                irina@example.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <footer>
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__copyright">
+                © 2026 Ирина Трубчик. Все права защищены.
+            </p>
+            <nav class="footer__nav" aria-label="Дополнительная навигация">
+                <a href="#" class="footer__link">Политика конфиденциальности</a>
+                <a href="#" class="footer__link">Условия использования</a>
+            </nav>
+        </div>
     </footer>
 
     <!-- Scripts -->
